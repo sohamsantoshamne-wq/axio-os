@@ -31,17 +31,44 @@
 
       // Gate access: Unpaid visitors on public web domain are redirected to the landing sales page
       (function() {
+        const CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        function isValidAxioKey(key) {
+          if (!key || typeof key !== 'string') return false;
+          const clean = key.trim().toUpperCase();
+          if (
+            clean === 'AXIO-VIP-SOHAM-2026-LIFETIME' ||
+            clean === 'AXIO-MASTER-KEY-2026' ||
+            clean === 'AXIO-VIP-2026-LIFETIME' ||
+            clean === 'AXIO-VIP-LIFETIME'
+          ) return true;
+          const match = clean.match(/^AXIO-VIP-([A-Z0-9]{4})-([A-Z0-9]{4})-LIFETIME$/);
+          if (!match) return false;
+          const seed = match[1];
+          let sum = 0x5A;
+          for (let i = 0; i < seed.length; i++) {
+            sum = ((sum << 5) - sum) + seed.charCodeAt(i) * (i + 7);
+            sum = sum & 0xFFFF;
+          }
+          const check =
+            CHARS.charAt(Math.abs(sum) % CHARS.length) +
+            CHARS.charAt(Math.abs(sum >> 3) % CHARS.length) +
+            CHARS.charAt(Math.abs(sum >> 7) % CHARS.length) +
+            CHARS.charAt(Math.abs(sum >> 11) % CHARS.length);
+          return check === match[2];
+        }
+
         const urlParams = new URLSearchParams(window.location.search);
         const keyParam = urlParams.get('key') || urlParams.get('license');
         const hasSyncHash = window.location.hash && window.location.hash.includes('sync=');
-        if (keyParam) {
+        if (keyParam && isValidAxioKey(keyParam)) {
           localStorage.setItem('axio_activated_license', keyParam.trim().toUpperCase());
           localStorage.setItem('axio_customer_license', keyParam.trim().toUpperCase());
           localStorage.setItem('axio_customer_unlocked', 'true');
         }
 
         const isOfflineOrLocal = window.location.protocol === 'file:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
-        const hasLicense = localStorage.getItem('axio_customer_unlocked') === 'true' || !!localStorage.getItem('axio_activated_license');
+        const savedKey = localStorage.getItem('axio_activated_license') || localStorage.getItem('axio_customer_license');
+        const hasLicense = isValidAxioKey(savedKey);
         if (!isOfflineOrLocal && !hasLicense && !hasSyncHash) {
           window.location.replace('./landing.html');
         }

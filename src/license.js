@@ -59,13 +59,8 @@ export function checkLicenseActivation() {
   }
 
   const savedKey = localStorage.getItem('axio_activated_license') || localStorage.getItem('axio_customer_license');
-  const isCustomerUnlocked = localStorage.getItem('axio_customer_unlocked') === 'true';
   
   if (savedKey && verifyLicenseKey(savedKey)) {
-    return true;
-  }
-
-  if (isCustomerUnlocked && savedKey) {
     return true;
   }
 

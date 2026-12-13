@@ -3973,17 +3973,20 @@ body[data-theme="copper"] .weekly-rhythm-card.is-current-week {
 
   /* Compact Top App Header */
   .app-header {
-    padding: 0 12px !important;
+    padding: 0 10px !important;
   }
 
   .header-inner {
-    height: 56px !important;
+    height: auto !important;
+    min-height: 54px !important;
+    padding: 8px 0 !important;
+    flex-wrap: wrap !important;
     gap: 8px !important;
   }
 
   .brand-logo-mark {
-    width: 32px !important;
-    height: 32px !important;
+    width: 30px !important;
+    height: 30px !important;
   }
 
   .brand-title {
@@ -3991,7 +3994,9 @@ body[data-theme="copper"] .weekly-rhythm-card.is-current-week {
   }
 
   .brand-badge-sub {
-    display: none !important;
+    display: block !important;
+    font-size: 7.5px !important;
+    letter-spacing: 0.4px !important;
   }
 
   /* Docked Mobile Bottom Navigation Bar (Apple / Instagram App Style) */
@@ -4034,30 +4039,36 @@ body[data-theme="copper"] .weekly-rhythm-card.is-current-week {
   /* Header Controls on Mobile */
   .header-right {
     gap: 6px !important;
+    flex-wrap: wrap !important;
+    justify-content: flex-end !important;
+    max-width: 100% !important;
   }
 
   .live-clock-card {
-    display: none !important; /* Mobile phones already display clock at the very top */
+    display: flex !important;
+    padding: 3px 8px !important;
+    min-width: unset !important;
   }
 
   .header-daily-progress-card {
-    padding: 4px 10px !important;
-    gap: 6px !important;
+    display: flex !important;
+    padding: 4px 8px !important;
+    gap: 5px !important;
   }
 
   .progress-pill-label {
-    font-size: 11px !important;
+    font-size: 10.5px !important;
   }
 
   .progress-bar-track {
-    width: 32px !important;
+    width: 26px !important;
     height: 4px !important;
   }
 
   .header-icon-btn, .sound-toggle-btn {
-    width: 34px !important;
-    height: 34px !important;
-    font-size: 14px !important;
+    width: 30px !important;
+    height: 30px !important;
+    font-size: 13px !important;
   }
 
   /* App Container on Mobile */
@@ -4088,12 +4099,12 @@ body[data-theme="copper"] .weekly-rhythm-card.is-current-week {
   }
 
   .habit-filter-bar {
-    overflow-x: auto !important;
-    white-space: nowrap !important;
-    -webkit-overflow-scrolling: touch !important;
-    padding: 8px 12px !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    overflow-x: visible !important;
+    white-space: normal !important;
+    padding: 8px 10px !important;
     gap: 6px !important;
-    scrollbar-width: none !important;
   }
 
   .habit-filter-bar::-webkit-scrollbar {
